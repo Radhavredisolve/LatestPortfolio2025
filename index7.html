@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiple Carousels in One Line</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fafafa;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Flex container for carousels */
+.carousel-row {
+  display: flex;
+  gap: 20px; /* space between carousels */
+  flex-wrap: nowrap; /* keep all in one line */
+}
+
+/* Carousel Container */
+.carousel-container {
+  width: 250px; /* width of each carousel */
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  position: relative;
+  flex-shrink: 0; /* prevent shrinking */
+}
+
+/* Slides */
+.carousel-slide {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Each Post */
+.post {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Post Header */
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+
+.post-header img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.post-header .username {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Post Image */
+.post img.post-image {
+  width: 100%;
+  object-fit: cover;
+  max-height: 150px;
+}
+
+/* Post Caption */
+.post-caption {
+  padding: 5px 8px 8px 8px;
+  color: #333;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+/* Navigation Buttons */
+.prev, .next {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  border: none;
+  font-size: 1.2rem;
+  color: #555;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 3px 7px;
+}
+
+.prev:hover, .next:hover {
+  background: #ff007a;
+  color: white;
+}
+
+.prev { left: 5px; }
+.next { right: 5px; }
+
+/* Dots */
+.dots {
+  text-align: center;
+  padding: 5px 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #bbb;
+  border-radius: 50%;
+  margin: 3px;
+  cursor: pointer;
+}
+
+.active-dot {
+  background: #ff007a;
+}
+</style>
+</head>
+<body>
+
+<div class="carousel-row">
+
+  <!-- Carousel 1 -->
+  <div class="carousel-container">
+    <div class="carousel-slide">
+      <div class="post">
+        <div class="post-header">
+          <img src="https://picsum.photos/seed/u1/30" alt="">
+          <div class="username">radha.venkatesan</div>
+        </div>
+        <img class="post-image" src="https://picsum.photos/id/1015/250/150" alt="">
+        <div class="post-caption">Project 1 caption example.</div>
+      </div>
+      <div class="post">
+        <div class="post-header">
+          <img src="https://picsum.photos/seed/u2/30" alt="">
+          <div class="username">tech.portfolio</div>
+        </div>
+        <img class="post-image" src="https://picsum.photos/id/1025/250/150" alt="">
+        <div class="post-caption">Project 2 caption example.</div>
+      </div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+    <div class="dots">
+      <span class="dot active-dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- Carousel 2 -->
+  <div class="carousel-container">
+    <div class="carousel-slide">
+      <div class="post">
+        <div class="post-header">
+          <img src="https://picsum.photos/seed/u3/30" alt="">
+          <div class="username">creative.tech</div>
+        </div>
+        <img class="post-image" src="https://picsum.photos/id/1035/250/150" alt="">
+        <div class="post-caption">Project 3 caption example.</div>
+      </div>
+      <div class="post">
+        <div class="post-header">
+          <img src="https://picsum.photos/seed/u4/30" alt="">
+          <div class="username">designer.portfolio</div>
+        </div>
+        <img class="post-image" src="https://picsum.photos/id/1045/250/150" alt="">
+        <div class="post-caption">Project 4 caption example.</div>
+      </div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+    <div class="dots">
+      <span class="dot active-dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- Carousel 3 -->
+  <div class="carousel-container">
+    <div class="carousel-slide">
+      <div class="post">
+        <div class="post-header">
+          <img src="https://picsum.photos/seed/u5/30" alt="">
+          <div class="username">user5.portfolio</div>
+        </div>
+        <img class="post-image" src="https://picsum.photos/id/1055/250/150" alt="">
+        <div class="post-caption">Project 5 caption example.</div>
+      </div>
+      <div class="post">
+        <div class="post-header">
+          <img src="https://picsum.photos/seed/u6/30" alt="">
+          <div class="username">user6.tech</div>
+        </div>
+        <img class="post-image" src="https://picsum.photos/id/1065/250/150" alt="">
+        <div class="post-caption">Project 6 caption example.</div>
+      </div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+    <div class="dots">
+      <span class="dot active-dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- Carousel 4 -->
+  <div class="carousel-container">
+    <div class="carousel-slide">
+      <div class="post">
+        <div class="post-header">
+          <img src="https://picsum.photos/seed/u7/30" alt="">
+          <div class="username">user7.portfolio</div>
+        </div>
+        <img class="post-image" src="https://picsum.photos/id/1075/250/150" alt="">
+        <div class="post-caption">Project 7 caption example.</div>
+      </div>
+      <div class="post">
+        <div class="post-header">
+          <img src="https://picsum.photos/seed/u8/30" alt="">
+          <div class="username">user8.tech</div>
+        </div>
+        <img class="post-image" src="https://picsum.photos/id/1085/250/150" alt="">
+        <div class="post-caption">Project 8 caption example.</div>
+      </div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+    <div class="dots">
+      <span class="dot active-dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Initialize all carousels
+document.querySelectorAll('.carousel-container').forEach((carousel) => {
+  let slideIndex = 0;
+  const slides = carousel.querySelectorAll('.post');
+  const dots = carousel.querySelectorAll('.dot');
+  const slideWrapper = carousel.querySelector('.carousel-slide');
+
+  const showSlide = (index) => {
+    if(index >= slides.length) slideIndex = 0;
+    if(index < 0) slideIndex = slides.length -1;
+    slideWrapper.style.transform = `translateX(${-slideIndex * 100}%)`;
+    dots.forEach(dot => dot.classList.remove('active-dot'));
+    dots[slideIndex].classList.add('active-dot');
+  }
+
+  carousel.querySelector('.prev').addEventListener('click', () => {
+    slideIndex--;
+    showSlide(slideIndex);
+  });
+
+  carousel.querySelector('.next').addEventListener('click', () => {
+    slideIndex++;
+    showSlide(slideIndex);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      slideIndex = i;
+      showSlide(slideIndex);
+    });
+  });
+
+  // Auto slide
+  setInterval(() => {
+    slideIndex++;
+    showSlide(slideIndex);
+  }, 6000);
+});
+</script>
+
+</body>
+</html>

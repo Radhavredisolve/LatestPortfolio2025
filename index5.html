@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Instagram Carousel in Table</title>
+<style>
+body {
+  background: #fafafa;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Table layout */
+.carousel-table {
+  border-collapse: collapse;
+  width: 80%;
+  background: #fff;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.carousel-table th {
+  background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+  color: white;
+  font-size: 1.2rem;
+  padding: 15px;
+  text-align: center;
+}
+
+.carousel-table td {
+  padding: 0;
+  position: relative;
+}
+
+/* Carousel styling */
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 400px;
+}
+
+.carousel-slide {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide img {
+  width: 100%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* Navigation buttons */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.8);
+  border: none;
+  font-size: 2rem;
+  color: #555;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 5px 10px;
+  transition: 0.3s;
+}
+
+.prev:hover, .next:hover {
+  background: #ff007a;
+  color: white;
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* Dots indicator */
+.dots {
+  text-align: center;
+  padding: 10px;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 5px;
+  background: #bbb;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.active-dot {
+  background: #ff007a;
+}
+</style>
+</head>
+<body>
+
+<table class="carousel-table">
+  <tr>
+    <th colspan="3">Instagram Carousel</th>
+  </tr>
+  <tr>
+    <td colspan="3">
+      <div class="carousel-container">
+        <div class="carousel-slide" id="carouselSlide">
+          <img src="https://picsum.photos/id/1015/800/400" alt="img1" />
+          <img src="https://picsum.photos/id/1025/800/400" alt="img2" />
+          <img src="https://picsum.photos/id/1035/800/400" alt="img3" />
+          <img src="https://picsum.photos/id/1045/800/400" alt="img4" />
+        </div>
+        <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="next" onclick="moveSlide(1)">&#10095;</button>
+      </div>
+      <div class="dots">
+        <span class="dot active-dot" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-slide img");
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+  if (index >= slides.length) slideIndex = 0;
+  if (index < 0) slideIndex = slides.length - 1;
+  document.getElementById("carouselSlide").style.transform =
+    `translateX(${-slideIndex * 100}%)`;
+  
+  dots.forEach(dot => dot.classList.remove("active-dot"));
+  dots[slideIndex].classList.add("active-dot");
+}
+
+function moveSlide(step) {
+  slideIndex += step;
+  showSlide(slideIndex);
+}
+
+function currentSlide(index) {
+  slideIndex = index;
+  showSlide(slideIndex);
+}
+
+/* Auto slide */
+setInterval(() => {
+  moveSlide(1);
+}, 4000);
+</script>
+
+</body>
+</html>

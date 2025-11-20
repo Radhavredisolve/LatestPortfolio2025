@@ -1,0 +1,857 @@
+<html>
+    <head>
+        <title> Interior Design</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css"> 
+        
+         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        
+        <link rel="stylesheet" href="style1.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="script.js"></script>
+      </head>
+    <body>
+
+<section id="Top-bar"> 
+        <!-- Top Bar -->
+       <div class="container-fluid py-3 topbar d-flex justify-content-between align-items-center">
+       <!-- Left: Logo -->
+       <div class="logo">
+           <img src="images.jfif" alt="Logo" class="img-fluid" style="width:150px; height:auto;">
+       </div>
+
+       <!-- Right: Contact Info + Button -->
+      <div class="d-flex align-items-center">
+         <div class="me-4 text-end">
+         <div class="text-end" style="margin-left: 50px;">Email - radha_2896@yahoo.com</div>
+         <div class="text-end1" style="margin-left: 50px;">Phone Number - 9080545405</div>
+          <!-- </div>s
+          <a href="#" class="btn btn-outline-danger fw-bold px-4">FREE ESTIMATE</a>
+          </div> -->
+         </div>
+</section>
+
+<section id="nav-bar">  
+        <!-- Navigation Bar -->
+           <!-- <nav class="navbar navbar-dark bg-dark "> -->
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar w-100 ">
+           <!-- <a class="navbar-brand" href="#">Fixed Top</a> -->
+        <div class="container-fluid" style="background-color: #cedfc6; padding: 15px 100px 15px 100px; border-radius: 5px; ">
+          <a class="navbar-brand" href="#">Dream Space</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+          </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#about ">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#our-blogs">Blogs</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>  
+        </ul>
+
+          <!-- button on the right -->
+          <a href="#contact" class="btn btn-contact" style="background-color: #332e38; color: white;">Contact Us</a>
+        </div>
+        </div>
+        </nav>
+    </nav>   
+
+      <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuToggleBtn = document.getElementById("menuToggleBtn");
+      const navbarCollapse = document.getElementById("navbarNav");
+      const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+
+      // When hamburger button is clicked
+      menuToggleBtn.addEventListener("click", () => {
+        const collapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+        const isShown = navbarCollapse.classList.contains("show");
+        if (isShown) {
+          collapse.hide(); // Close if open
+        } else {
+          collapse.show(); // Open if closed
+        }
+      });
+
+      // Close menu when clicking on a nav link
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          if (navbarCollapse.classList.contains("show")) {
+            const collapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+            collapse.hide();
+          }
+        });
+      });
+    });
+  </script>
+
+    
+
+</section>
+
+
+<div class="wave-wrapper">
+<section id="about">
+    <div class="wave">
+      <div class="container" style="background-color: #cedfc6;" >
+          <div class="row align-items-center my-5">
+           <div class="col-lg-6">
+              <div class="about-panel" style="background-color: #cedfc6; padding: 20px; border-radius: 5px;">
+                 <h2 style="color:#332e38 ;">Providing Innovative Interior Design.</h2>
+                 <p style="color:#332e38 ;">
+                   I'm Radha Venkatesan, a versatile professional in software development, software QA testing, and healthcare IT. I have over one year three month of experience as an Associate Engineer at Auroltech (Aravind Eye Hospital), where I gained knowledge of the EyeNotes live web application, as well as IHMS, EMR-OP/IP, VCMS, OMS, PMS, LMS, and MMS systems. Currently, I am serving as a Junior Software QA Test Engineer at RediSolve Software Private Limited. I am skilled in both manual and automated testing, as well as data management tools such as SQL, SSRS, and SSIS. My experience is complemented by demonstrated leadership and project management abilities through my volunteer work. Additionally, I have a foundation in machine learning and UI/UX design. I am seeking a stable position where I can continue to learn, expand my skills, and make long-term contributions to the organization.
+                 <p style="color:#332e38 ;"> </p>
+                 <button class="btn btn-primary">Learn More</button>
+              </div>
+            </div>
+                <div class="col-lg-6">
+                    <img src="https://placehold.co/600x400" alt="About Us" class="img-fluid rounded">
+                </div>
+           </div>
+      </div>
+    </div>     
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+      <path fill=" #332e38" fill-opacity="1"
+        d="M0,96L48,112C96,128,192,160,288,176C384,192,480,192,576,181.3C672,171,768,149,864,149.3C960,149,1056,171,1152,192C1248,213,1344,235,1392,245.3L1440,256L1440,0L0,0Z">
+      </path>
+    </svg>
+</section>
+</div></div>
+
+
+<section id="experience" >
+  <div class="experience" style="margin-top: -100px;">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-subtitle">Professional Journey</p>
+
+    <!-- Exp 2 -->
+    <div class="experience-item">
+      <div class="experience-left">
+        <h3>SOFTWARE QA TEST ENGINEER</h3>
+        <p class="small-text">RediSolve Software Pvt. Ltd. | Chennai, Tamil Nadu | 06/2024 – Present</p>
+        <img src="img.png" alt="Software Development" class="experience-img">
+      </div>
+      <div class="experience-right">
+        <p>
+          I have extensive experience in software testing, having worked on around 16 applications using Cypress, Selenium, and Apache JMeter. Designed detailed test plans, test scripts, scenarios based , crafted test cases and documentation for thorough software evaluation. Engaged in manual testing while applying automated solutions to optimize results. Managed defect tracking processes, ensuring swift resolution of identified issues. Implemented Agile practices within teams to enhance project efficiency and delivery speed. Familiarity with STLC and SDLC principles guiding systematic testing approaches. Utilized project management platforms like Zoho Projects for streamlined task coordination. Worked in Python with OCR engines (PaddleOCR, Tesseract) to automate text recognition. Processed bulk Captcha images: extracted text and renamed files automatically with their Captcha values for validation. Automated typing test workflows: read text from images (paragraphs) and auto-fill the extracted content into typing test fields. Cypress/ SQL: Captured dashboard UI screenshots and validated values by comparing with SQL query results for end-to-end accuracy checks, and Developed scripts to auto-fill dummy candidate registration forms, streamlining test coverage and reducing manual effort. Script using Automate the whole application to reduce manual testing. Using Figma: Designed a 7-page Referral Application UI, workflows to support QA and development teams. Load testing of the application using Apache JMeter to evaluate API performance and system throughput. Monitored CPU and memory utilization through Grafana dashboards to ensure optimal performance under load conditions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Exp -1  -->
+    <div class="experience-item">
+      <div class="experience-left">
+        <h3>ASSOCIATE ENGINEER </h3>
+        <p class="small-text"> Auroltech | Madurai, TN | 09/2022 – 11/2023 </p>
+        <img src="img.png" alt="Web Development" class="experience-img">
+      </div>
+      <div class="experience-right">
+        <p>
+TECHNICAL SKILLS:
+• Extract, Transform, Load (ETL), SQL Server Integration Services (SSIS), SQL Server Reporting Services (SSRS). Prepared and submitted SQL query-based reports to doctors, MLOPs, sisters, and senior secretaries to support clinical operations and decision-making. 
+• Smoke Testing, Unit Testing, Service-Level Agreements (SLA) Monitoring
+IT OPERATIONS & ADMINISTRATION:
+• CrowdStrike Falcon Endpoint Protection Platform (EPP)
+• ManageEngine Endpoint Central, Zoho ManageEngine ServiceDesk Plus (Cloud-based)
+• System Administration, Linux Administration
+• Problem Solving, Software Deployment, Cloud-based ITSM       
+        </p>
+      </div>
+    </div>
+
+  <!-- Intern -->
+    <div class="experience-item">
+      <div class="experience-left">
+        <h3>INTERN</h3>
+        <p class="small-text">Shiash Info Solutions Pvt. Ltd. | Chennai, Tamil Nadu | 04/2019 – 09/2019</p>
+        <img src="img.png" alt="Web Development" class="experience-img">
+      </div>
+      <div class="experience-right">
+        <p>
+Description: In this application, the necessary features for Eye signs screening are described, portraying some pathologies (Myopia for Near sight) and (Hyperopia for Far sight) that can be detected with a photograph. Also, the data collection protocol necessary to obtain this data and later process it with the use of algorithm is depicted. This application, use it at home as a tool trace the visual health of their children. Finally, results are portrayed with complementary medical opinions about the application.
+Environment: Dot Net and SQL server.
+Responsibility: Software Requirement gathering, System analysis, and Mathematics. Implemented Design, coding. Unit testing, Validation testing, Integrated testing, and debugging. Deliver the project.
+        </p>
+      </div>
+    </div>
+
+   <!-- OWN application -->
+    <div class="experience-item">
+      <div class="experience-left">
+        <h3>Hexagonal Puzzle Game (Browser-Based | 2025)</h3>
+        <p class="small-text">Web Applications</p>
+        <img src="img.png" alt="Web Development" class="experience-img">
+      </div>
+      <div class="experience-right">
+        <p>
+          Designed and developed a 3-player interactive puzzle game inspired by Tic-Tac-Toe, using a hexagonal grid for strategic gameplay. Built with HTML, CSS, JavaScript, and JSON, featuring a responsive design for desktop and mobile. Delivered a lightweight, fast-loading game with clean UI and playable online.
+        </p>
+      </div>
+    </div>
+  
+    <!-- VOL Exp-->
+    <div class="experience-item">
+      <div class="experience-left">
+        <h3>VOLUNTEER EXPERIENCE</h3>
+        <p class="small-text">Bhumi NGO (2015 – Present): </p>
+        <img src="img.png" alt="Web Development" class="experience-img">
+      </div>
+      <div class="experience-right">
+        <p>
+Roles include LEM CC, HR coordinator, Kanini PC, Inventory coordinator, HSV volunteer, and event organizer. Activities include teaching shelter home kids, RTE event coordination, Nakshatra cultural events, Joy to the World gift distribution, and awareness campaigns. Conducting and attending civil/ catalyst activities.
+        </p>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ===== HERO SECTION WITH WAVE ===== -->
+ <section id="skills" >
+  <section class="hero1">
+    <h1>My Portfolio</h1>
+    <p>Welcome to my personal space on the web</p>
+
+    <!-- SVG WAVE (your provided code) -->
+    <svg class="wave1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+      <path fill="#cddfc8" fill-opacity="1" 
+        d="M0,224L60,192C120,160,240,96,360,106.7C480,117,600,203,720,208C840,213,960,139,1080,133.3C1200,128,1320,192,1380,224L1440,256L1440,320L0,320Z">
+      </path>
+    </svg>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section class="skills1">
+    <h2>My Skills</h2>
+    <div class="skill1-container">
+      <!-- Skill Card 1 -->
+      <div class="skill1-card">
+        <h3>HTML & CSS</h3>
+        <p>Building clean and responsive web pages.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="90%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 2 -->
+      <div class="skill1-card">
+        <h3>JavaScript</h3>
+        <p>Interactive UI and dynamic functionality.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="80%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 3 -->
+      <div class="skill1-card">
+        <h3>React</h3>
+        <p>Component-based modern web apps.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="75%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 4 -->
+      <div class="skill1-card">
+        <h3>Python</h3>
+        <p>Backend scripting, AI/ML and automation.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="85%"></div>
+        </div>
+      </div>
+
+      
+    <!-- Skill Card 5 -->
+      <div class="skill1-card">
+        <h3>React</h3>
+        <p>Component-based modern web apps.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="75%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 6 -->
+      <div class="skill1-card">
+        <h3>React</h3>
+        <p>Component-based modern web apps.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="75%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 7 -->
+      <div class="skill1-card">
+        <h3>React</h3>
+        <p>Component-based modern web apps.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="75%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 8 -->
+      <div class="skill1-card">
+        <h3>React</h3>
+        <p>Component-based modern web apps.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="75%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 9 -->
+      <div class="skill1-card">
+        <h3>React</h3>
+        <p>Component-based modern web apps.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="75%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 10 -->
+      <div class="skill1-card">
+        <h3>React</h3>
+        <p>Component-based modern web apps.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="75%"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+  </section>
+
+  <script>
+    // Animate progress bars on page load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.progress').forEach(bar => {
+        bar.style.width = bar.dataset.skill;
+      });
+    });
+  </script>
+
+
+<!-- ===== PROJECTS & BLOGS SECTION ===== -->
+<!-- Main Hero Carousel -->
+<section id="projects" > 
+<section id="our-projects">
+  <table class="carousel-table">
+    <tr>
+      <th>Projects</th>
+    </tr>
+    <tr>
+      <td>
+        <div class="carousel-container">
+          <div class="carousel-slide" id="carouselSlide">
+            <img src="https://picsum.photos/id/1015/800/400" alt="Project 1" />
+            <img src="https://picsum.photos/id/1025/800/400" alt="Project 2" />
+            <img src="https://picsum.photos/id/1035/800/400" alt="Project 3" />
+            <img src="https://picsum.photos/id/1045/800/400" alt="Project 4" />
+          </div>
+          <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+          <button class="next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+        <div class="dots">
+          <span class="dot active-dot" onclick="currentSlide(0)"></span>
+          <span class="dot" onclick="currentSlide(1)"></span>
+          <span class="dot" onclick="currentSlide(2)"></span>
+          <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+      </td>
+    </tr>
+  </table>
+</section></section>
+
+<!-- Blog Section with Animation -->
+<section id="our-blogs">
+  <h2>✨ Latest Blogs ✨</h2>
+  <p class="blog-subtitle">Discover insights, stories, and innovations from our team</p>
+  
+  <div class="blogs-grid">
+    <div class="blog-card" style="--card-index: 0;">
+      <h3>Web Design Trends 2025</h3>
+      <p>Explore the cutting-edge design patterns that are shaping the future of web experiences.</p>
+      <a href="#" target="_blank">Read More →</a>
+    </div>
+
+    <div class="blog-card" style="--card-index: 1;">
+      <h3>Building Scalable Apps</h3>
+      <p>Learn best practices for creating applications that grow with your business needs.</p>
+      <a href="#" target="_blank">Read More →</a>
+    </div>
+
+    <div class="blog-card" style="--card-index: 2;">
+      <h3>UI/UX Best Practices</h3>
+      <p>Master the art of creating intuitive and engaging user interfaces that delight users.</p>
+      <a href="#" target="_blank">Read More →</a>
+    </div>
+  </div>
+</section></section>
+
+<!-- Individual-style ALL Projects Carousel -->
+<section class="projects-section">
+  <div class="section-header">
+    <h2>🎨 Art Gallery 🎨</h2>
+    <p>Browse through our amazing portfolio of creative work</p>
+  </div>
+
+  <div class="carousel-wrapper">
+    <button class="scroll-btn left" onclick="scrollProjects(-1)">‹</button>
+    <button class="scroll-btn right" onclick="scrollProjects(1)">›</button>
+    
+    <div class="carousel-row1" id="projectsRow">
+      <!-- Carousel 1 -->
+      <div class="carousel-container1" style="--carousel-index: 0;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u1/35" alt="user">
+              <div class="username">radha.venkatesan</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1015/300/200" alt="project">
+            <div class="post1-caption">Mountain landscape photography project with stunning views.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u1b/35" alt="user">
+              <div class="username">radha.venkatesan</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1016/300/200" alt="project">
+            <div class="post1-caption">Nature photography collection featuring autumn colors.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 2 -->
+      <div class="carousel-container1" style="--carousel-index: 1;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u3/35" alt="user">
+              <div class="username">creative.tech</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1035/300/200" alt="project">
+            <div class="post1-caption">Waterfall exploration adventure capturing natural beauty.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u3b/35" alt="user">
+              <div class="username">creative.tech</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1036/300/200" alt="project">
+            <div class="post1-caption">Urban architecture and design photography series.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 3 -->
+      <div class="carousel-container1" style="--carousel-index: 2;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u5/35" alt="user">
+              <div class="username">user5.portfolio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1055/300/200" alt="project">
+            <div class="post1-caption">Desert landscape project showcasing golden hour magic.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u5b/35" alt="user">
+              <div class="username">user5.portfolio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1056/300/200" alt="project">
+            <div class="post1-caption">Coastal photography series with dramatic waves.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 4 -->
+      <div class="carousel-container1" style="--carousel-index: 3;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u7/35" alt="user">
+              <div class="username">user7.portfolio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1075/300/200" alt="project">
+            <div class="post1-caption">City skyline at night with vibrant light trails.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u7b/35" alt="user">
+              <div class="username">user7.portfolio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1076/300/200" alt="project">
+            <div class="post1-caption">Modern architecture photography with geometric patterns.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 5 -->
+      <div class="carousel-container1" style="--carousel-index: 4;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u9/35" alt="user">
+              <div class="username">design.studio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1018/300/200" alt="project">
+            <div class="post1-caption">Forest trail photography capturing serene moments.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u9b/35" alt="user">
+              <div class="username">design.studio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1019/300/200" alt="project">
+            <div class="post1-caption">Wildlife photography series with rare bird species.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 6 -->
+      <div class="carousel-container1" style="--carousel-index: 5;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u10/35" alt="user">
+              <div class="username">photo.artist</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1020/300/200" alt="project">
+            <div class="post1-caption">Sunset beach photography with reflections.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u10b/35" alt="user">
+              <div class="username">photo.artist</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1021/300/200" alt="project">
+            <div class="post1-caption">Vintage street photography in black and white.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Main Hero Carousel
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-slide img");
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+  if (index >= slides.length) slideIndex = 0;
+  if (index < 0) slideIndex = slides.length - 1;
+  document.getElementById("carouselSlide").style.transform =
+    `translateX(${-slideIndex * 100}%)`;
+  
+  dots.forEach(dot => dot.classList.remove("active-dot"));
+  dots[slideIndex].classList.add("active-dot");
+}
+
+function moveSlide(step) {
+  slideIndex += step;
+  showSlide(slideIndex);
+}
+
+function currentSlide(index) {
+  slideIndex = index;
+  showSlide(slideIndex);
+  // FileSystemEntry.name=
+}
+
+setInterval(() => {
+  moveSlide(1);
+}, 5000);
+
+// Inside Individual Carousels
+document.querySelectorAll('.carousel-container1').forEach((carousel) => {
+  let slideIdx = 0;
+  const postSlides = carousel.querySelectorAll('.post1');
+  const dotElements = carousel.querySelectorAll('.dot1');
+  const slideWrapper = carousel.querySelector('.carousel-slide1');
+
+  const showPostSlide = (index) => {
+    if(index >= postSlides.length) slideIdx = 0;
+    if(index < 0) slideIdx = postSlides.length - 1;
+    slideWrapper.style.transform = `translateX(${-slideIdx * 100}%)`;
+    dotElements.forEach(d => d.classList.remove('active-dot1'));
+    dotElements[slideIdx].classList.add('active-dot1');
+  }
+
+  carousel.querySelector('.prev1').addEventListener('click', () => {
+    slideIdx--;
+    showPostSlide(slideIdx);
+  });
+
+  carousel.querySelector('.next1').addEventListener('click', () => {
+    slideIdx++;
+    showPostSlide(slideIdx);
+  });
+
+  dotElements.forEach((d, i) => {
+    d.addEventListener('click', () => {
+      slideIdx = i;
+      showPostSlide(slideIdx);
+    });
+  });
+
+  setInterval(() => {
+    slideIdx++;
+    showPostSlide(slideIdx);
+  }, 7000);
+});
+
+// Horizontal Scroll for Projects
+let scrollPosition = 0;
+const projectsRow = document.getElementById('projectsRow');
+const scrollAmount = 310;
+
+function scrollProjects(direction) {
+  const maxScroll = projectsRow.scrollWidth - projectsRow.parentElement.offsetWidth;
+  scrollPosition += direction * scrollAmount;
+  
+  if (scrollPosition < 0) scrollPosition = 0;
+  if (scrollPosition > maxScroll) scrollPosition = maxScroll;
+  
+  projectsRow.style.transform = `translateX(-${scrollPosition}px)`;
+}
+
+// Auto scroll projects
+setInterval(() => {
+  const maxScroll = projectsRow.scrollWidth - projectsRow.parentElement.offsetWidth;
+  scrollPosition += scrollAmount;
+  
+  if (scrollPosition >= maxScroll) {
+    scrollPosition = 0;
+  }
+  
+  projectsRow.style.transform = `translateX(-${scrollPosition}px)`;
+}, 8000);
+</script>
+
+
+<!-- CHAT BOT -->
+<section id="chat-bot">
+  <div id="chat-icon" style="color: #332e38; cursor:pointer; font-size:24px;">💬</div>
+
+  <div id="chat-container" style="display: none; flex-direction: column; width: 300px; height: 400px; border:1px solid #ccc; position:fixed; bottom:20px; right:20px; background:#fff; box-shadow:0 4px 8px rgba(0,0,0,0.2); border-radius:10px;">
+    <div id="chat-header" style="padding:10px; background:#332e38; color:#fff; display:flex; justify-content:space-between; align-items:center; border-top-left-radius:10px; border-top-right-radius:10px;">
+      Chat Bot
+      <span id="close-btn" style="cursor:pointer;">&times;</span>
+    </div>
+    <div id="chat-box" style="flex:1; padding:10px; overflow-y:auto; display:flex; flex-direction:column;"></div>
+    <div id="input-area" style="display:flex; padding:10px; border-top:1px solid #ccc;">
+      <input type="text" id="user-input" placeholder="Type a message..." style="flex:1; padding:5px;"/>
+      <button id="send-btn" style="margin-left:5px;">Send</button>
+    </div>
+  </div>
+
+<script>
+    const chatIcon = document.getElementById('chat-icon');
+    const chatContainer = document.getElementById('chat-container');
+    const closeBtn = document.getElementById('close-btn');
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    // Bot responses with clickable links to sections
+    const botResponses = {
+      hello: "Hi there! How can I help you?",
+      hi: "Hello! What can I do for you?",
+      help: "I can help you navigate the page. Type the section name: Home, About, Experience, Skills, Projects, Blogs, or Contact.",
+      home: ``,
+      about: `<a class="nav-link" href="#about ">About</a></li>`,
+      experience: `<a class="nav-link" href="#experience">Experience</a></li>`,
+      skills: `<a class="nav-link" href="#skills">Skills</a></li>`,
+      projects: `<a class="nav-link" href="#projects">Projects</a></li>`,
+      blogs: `<a class="nav-link" href="#our-blogs">Blogs</a></li>`,
+      contact: `<a class="nav-link" href="#contact">Contact</a></li>`,
+      bye: "Goodbye! Have a nice day!",
+      default: "Sorry, I didn't understand that. You can type any section name like Home, About, Skills, etc."
+    };
+
+    const defaultResponses = [
+      "Sorry, I didn't understand that.",
+      "Can you rephrase that?",
+      "I'm not sure what you mean."
+    ];
+
+    // Append message
+    function appendMessage(sender, text) {
+      const message = document.createElement('div');
+      message.classList.add('message', sender);
+      const time = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      message.innerHTML = `<span class="text">${text}</span> <span class="time">${time}</span>`;
+      chatBox.appendChild(message);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Add click event if there are nav links in bot message
+      if(sender==='bot') {
+        const links = message.querySelectorAll('.nav-link-chat');
+        links.forEach(link=>{
+          link.addEventListener('click', ()=> {
+            const sectionId = link.getAttribute('data-target');
+            const section = document.getElementById(sectionId);
+            if(section) section.scrollIntoView({behavior:'smooth'});
+          });
+        });
+      }
+    }
+
+    function getBotResponse(message) {
+      const msg = message.toLowerCase().trim();
+      if(botResponses[msg]) return botResponses[msg];
+      return defaultResponses[Math.floor(Math.random()*defaultResponses.length)];
+    }
+
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if(!message) return;
+
+      appendMessage('user', message);
+      userInput.value = '';
+
+      const typing = document.createElement('div');
+      typing.classList.add('message', 'bot');
+      typing.innerText = 'Bot is typing...';
+      chatBox.appendChild(typing);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      setTimeout(()=>{
+        typing.remove();
+        const botReply = getBotResponse(message);
+        appendMessage('bot', botReply);
+      }, 500);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', e=>{ if(e.key==='Enter') sendMessage(); });
+
+    chatIcon.addEventListener('click', ()=>{ chatContainer.style.display='flex'; chatIcon.style.display='none'; });
+    closeBtn.addEventListener('click', ()=>{ chatContainer.style.display='none'; chatIcon.style.display='block'; });
+
+    //Default navigation links when chat opens first time
+
+    function showNavigationLinks() {
+      const navMessage = `
+        <span class="text">Welcome! Click a section to navigate:</span><br>
+        <button class="nav-link-chat" data-target="home">Home</button>
+        <button class="nav-link-chat" data-target="about">About</button>
+        <button class="nav-link-chat" data-target="experience">Experience</button>
+        <button class="nav-link-chat" data-target="skills">Skills</button>
+        <button class="nav-link-chat" data-target="projects">Projects</button>
+        <button class="nav-link-chat" data-target="our-blogs">Blogs</button>
+        <button class="nav-link-chat" data-target="contact">Contact</button>
+      `;
+      appendMessage('bot', navMessage);
+    }
+
+    function getBotResponse(message) {
+      const msg = message.toLowerCase().trim();
+      if(botResponses[msg]) return botResponses[msg];
+      const sections = ['home','about','experience','skills','projects','blogs','contact'];
+      if(sections.includes(msg)) return `<a class="nav-link-chat" data-target="${msg}">Go to ${msg.charAt(0).toUpperCase()+msg.slice(1)} section</a>`;
+      return defaultResponses[Math.floor(Math.random()*defaultResponses.length)];
+    }
+
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if(!message) return;
+
+      appendMessage('user', message);
+      userInput.value = '';
+
+      const typing = document.createElement('div');
+      typing.classList.add('message', 'bot');
+      typing.innerText = 'Bot is typing...';
+      chatBox.appendChild(typing);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      setTimeout(()=>{
+        typing.remove();
+        const botReply = getBotResponse(message);
+        if(botReply) appendMessage('bot', botReply);
+      }, 500);
+    }
+
+    // Event listeners
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', e=>{ if(e.key==='Enter') sendMessage(); });
+
+    chatIcon.addEventListener('click', ()=>{
+      chatContainer.style.display='flex';
+      chatIcon.style.display='none';
+      // Show navigation links only once when chat opens first time
+      if(chatBox.children.length===0) showNavigationLinks();
+    });
+    closeBtn.addEventListener('click', ()=>{
+      chatContainer.style.display='none';
+      chatIcon.style.display='block';
+    });
+
+  </script>
+</section>
+  
+<!-- FOOTER -->
+<section id="footer">
+<footer>
+  &copy; 2025 Dream Space. All Rights Reserved.
+</footer>
+</section>
+      
+</body>

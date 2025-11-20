@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Post Carousel</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #fafafa;
+}
+
+/* Carousel Container */
+.carousel-container {
+  width: 350px;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* Slides */
+.carousel-slide {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Each Post */
+.post {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Post Header */
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.post-header img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.post-header .username {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Post Image */
+.post img.post-image {
+  width: 100%;
+  object-fit: cover;
+  max-height: 300px;
+}
+
+/* Post Actions (Icons) */
+.post-actions {
+  padding: 5px 10px;
+}
+
+.post-actions span {
+  font-size: 1.2rem;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+/* Post Caption */
+.post-caption {
+  padding: 0 10px 10px 10px;
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Navigation Buttons */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  border: none;
+  font-size: 1.5rem;
+  color: #555;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 5px 10px;
+  transition: 0.3s;
+}
+
+.prev:hover, .next:hover {
+  background: #ff007a;
+  color: white;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Dots */
+.dots {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #bbb;
+  border-radius: 50%;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.active-dot {
+  background: #ff007a;
+}
+</style>
+</head>
+<body>
+
+<div class="carousel-container">
+  <div class="carousel-slide" id="carouselSlide">
+
+    <!-- Post 1 -->
+    <div class="post">
+      <div class="post-header">
+        <img src="https://picsum.photos/seed/user1/40" alt="user1">
+        <div class="username">radha.venkatesan</div>
+      </div>
+      <img class="post-image" src="https://picsum.photos/id/1015/350/300" alt="post1">
+      <div class="post-actions">
+        <!-- <span>❤️</span>
+        <span>💬</span>
+        <span>🔗</span> -->
+      </div>
+      <div class="post-caption">
+        <strong>radha.venkatesan</strong> This is a long caption example to show how you can include all the details of your post. You can talk about your project, your experience, or anything relevant. Scrollable or wrapped nicely.
+      </div>
+    </div>
+
+    <!-- Post 2 -->
+    <div class="post">
+      <div class="post-header">
+        <img src="https://picsum.photos/seed/user2/40" alt="user2">
+        <div class="username">tech.portfolio</div>
+      </div>
+      <img class="post-image" src="https://picsum.photos/id/1025/350/300" alt="post2">
+      <div class="post-actions">
+        <!-- <span>❤️</span>
+        <span>💬</span>
+        <span>🔗</span> -->
+      </div>
+      <div class="post-caption">
+        <strong>tech.portfolio</strong> Another post example. Here you can describe the project details or provide a link to your portfolio. Long captions automatically wrap within the container for readability.
+      </div>
+    </div>
+    
+
+
+
+  </div>
+
+  <!-- Navigation -->
+  <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+  <button class="next" onclick="moveSlide(1)">&#10095;</button>
+
+  <!-- Dots -->
+  <div class="dots">
+    <span class="dot active-dot" onclick="currentSlide(0)"></span>
+    <span class="dot" onclick="currentSlide(1)"></span>
+  </div>
+</div>
+
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".post");
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+  if(index >= slides.length) slideIndex = 0;
+  if(index < 0) slideIndex = slides.length - 1;
+  document.getElementById("carouselSlide").style.transform = `translateX(${-slideIndex * 100}%)`;
+  
+  dots.forEach(dot => dot.classList.remove("active-dot"));
+  dots[slideIndex].classList.add("active-dot");
+}
+
+function moveSlide(step){
+  slideIndex += step;
+  showSlide(slideIndex);
+}
+
+function currentSlide(index){
+  slideIndex = index;
+  showSlide(slideIndex);
+}
+
+/* Auto slide */
+setInterval(() => {
+  moveSlide(1);
+}, 6000);
+</script>
+
+</body>
+</html>

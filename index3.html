@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio with Skills</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* ===== HERO / WAVE SECTION ===== */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #332e38 0%, #cddfc8 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 20px 150px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+    }
+
+    /* ===== SKILLS SECTION ===== */
+    .skills {
+      background: #f5f5f5;
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .skills h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #333;
+    }
+    .skill-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .skill-card {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+    .skill-card h3 {
+      margin-top: 0;
+      color: #332e38;
+    }
+    .progress-bar {
+      background: #e0e0e0;
+      border-radius: 50px;
+      overflow: hidden;
+      height: 12px;
+      margin-top: 10px;
+    }
+    .progress {
+      height: 12px;
+      background: linear-gradient(135deg, #332e38, #cddfc8);
+      width: 0%;
+      transition: width 1s ease-in-out;
+    }
+
+    /* Animate progress when visible */
+    .skill-card.visible .progress[data-skill] {
+      width: attr(data-skill percentage);
+    }
+
+    /* Simple responsive text */
+    @media(max-width:600px){
+      .hero h1 {font-size:2.2rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO SECTION WITH WAVE ===== -->
+  <section class="hero">
+    <h1>My Portfolio</h1>
+    <p>Welcome to my personal space on the web</p>
+
+    <!-- SVG WAVE (your provided code) -->
+    <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+      <path fill="#cddfc8" fill-opacity="1" 
+        d="M0,224L60,192C120,160,240,96,360,106.7C480,117,600,203,720,208C840,213,960,139,1080,133.3C1200,128,1320,192,1380,224L1440,256L1440,320L0,320Z">
+      </path>
+    </svg>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section class="skills">
+    <h2>My Skills</h2>
+    <div class="skill-container">
+      <!-- Skill Card 1 -->
+      <div class="skill-card">
+        <h3>HTML & CSS</h3>
+        <p>Building clean and responsive web pages.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="90%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 2 -->
+      <div class="skill-card">
+        <h3>JavaScript</h3>
+        <p>Interactive UI and dynamic functionality.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="80%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 3 -->
+      <div class="skill-card">
+        <h3>React</h3>
+        <p>Component-based modern web apps.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="75%"></div>
+        </div>
+      </div>
+
+      <!-- Skill Card 4 -->
+      <div class="skill-card">
+        <h3>Python</h3>
+        <p>Backend scripting, AI/ML and automation.</p>
+        <div class="progress-bar">
+          <div class="progress" data-skill="85%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Animate progress bars on page load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.progress').forEach(bar => {
+        bar.style.width = bar.dataset.skill;
+      });
+    });
+  </script>
+</body>
+</html>

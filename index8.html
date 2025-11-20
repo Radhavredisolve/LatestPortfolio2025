@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Projects & Blogs</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 20px;
+    }
+
+    /* Main Carousel */
+    .carousel-table {
+      margin: 50px auto;
+      border-collapse: collapse;
+      width: 90%;
+      max-width: 1200px;
+      background: #cedfc6;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .carousel-table th {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 1.5rem;
+      padding: 20px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .carousel-table td {
+      padding: 0;
+      position: relative;
+    }
+
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 450px;
+    }
+
+    .carousel-slide {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      flex-shrink: 0;
+      object-fit: cover;
+      filter: brightness(0.9);
+      transition: filter 0.3s;
+    }
+
+    .carousel-slide img:hover {
+      filter: brightness(1);
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.9);
+      border: none;
+      font-size: 2rem;
+      color: #555;
+      cursor: pointer;
+      border-radius: 50%;
+      padding: 8px 15px;
+      transition: all 0.3s;
+      z-index: 10;
+    }
+
+    .prev:hover, .next:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+
+    .dots {
+      text-align: center;
+      padding: 15px;
+      background: rgba(255,255,255,0.5);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 5px;
+      background: #bbb;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dot:hover {
+      background: #667eea;
+      transform: scale(1.2);
+    }
+
+    .active-dot {
+      background: #667eea;
+      width: 30px;
+      border-radius: 10px;
+    }
+
+    /* Blog Section */
+    #our-blogs {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 40px 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #our-blogs h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideIn 0.8s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .blog-subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .blogs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .blog-card {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: cardPop 0.6s ease forwards;
+      animation-delay: calc(var(--card-index) * 0.1s);
+      opacity: 0;
+    }
+
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px) rotate(1deg);
+      box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .blog-card h3 {
+      margin-bottom: 15px;
+      color: #333;
+      font-size: 1.4rem;
+    }
+
+    .blog-card p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .blog-card a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 25px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 25px;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    .blog-card a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Instagram-style Carousel Section */
+    .projects-section {
+      max-width: 1400px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      animation: slideIn 0.8s ease;
+    }
+
+    .section-header p {
+      color: #666;
+      font-size: 1.1rem;
+      animation: fadeIn 1s ease;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 60px;
+    }
+
+    .carousel-row1 {
+      display: flex;
+      gap: 30px;
+      transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      will-change: transform;
+    }
+
+    .carousel-container1 {
+      min-width: 280px;
+      width: 280px;
+      border: 1px solid #e0e0e0;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.3s;
+      animation: slideUp 0.6s ease forwards;
+      animation-delay: calc(var(--carousel-index) * 0.1s);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .carousel-container1:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .carousel-slide1 {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .post1 {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .post-header1 {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .post-header1 img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      margin-right: 10px;
+      border: 2px solid #667eea;
+    }
+
+    .post-header1 .username {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .post1-image1 {
+      width: 100%;
+      object-fit: cover;
+      height: 200px;
+    }
+
+    .post1-caption {
+      padding: 12px;
+      color: #333;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      background: #fafafa;
+    }
+
+    .prev1, .next1 {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.95);
+      border: none;
+      font-size: 1.3rem;
+      color: #555;
+      cursor: pointer;
+      border-radius: 50%;
+      padding: 5px 10px;
+      transition: all 0.3s;
+      z-index: 10;
+    }
+
+    .prev1:hover, .next1:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .prev1 { left: 5px; }
+    .next1 { right: 5px; }
+
+    .dots1 {
+      text-align: center;
+      padding: 8px 0;
+      background: #fafafa;
+    }
+
+    .dot1 {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #bbb;
+      border-radius: 50%;
+      margin: 3px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dot1:hover {
+      background: #667eea;
+    }
+
+    .active-dot1 {
+      background: #667eea;
+      width: 20px;
+      border-radius: 5px;
+    }
+
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.95);
+      border: 2px solid #667eea;
+      font-size: 2rem;
+      color: #667eea;
+      cursor: pointer;
+      border-radius: 50%;
+      padding: 10px 15px;
+      transition: all 0.3s;
+      z-index: 100;
+    }
+
+    .scroll-btn:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .scroll-btn.left {
+      left: 10px;
+    }
+
+    .scroll-btn.right {
+      right: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .carousel-row1 {
+        gap: 20px;
+      }
+      
+      .carousel-container1 {
+        min-width: 250px;
+        width: 250px;
+      }
+
+      .scroll-btn {
+        padding: 5px 10px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Main Hero Carousel -->
+<section id="our-projects">
+  <table class="carousel-table">
+    <tr>
+      <th>Featured Projects Showcase</th>
+    </tr>
+    <tr>
+      <td>
+        <div class="carousel-container">
+          <div class="carousel-slide" id="carouselSlide">
+            <img src="https://picsum.photos/id/1015/800/400" alt="Project 1" />
+            <img src="https://picsum.photos/id/1025/800/400" alt="Project 2" />
+            <img src="https://picsum.photos/id/1035/800/400" alt="Project 3" />
+            <img src="https://picsum.photos/id/1045/800/400" alt="Project 4" />
+          </div>
+          <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+          <button class="next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+        <div class="dots">
+          <span class="dot active-dot" onclick="currentSlide(0)"></span>
+          <span class="dot" onclick="currentSlide(1)"></span>
+          <span class="dot" onclick="currentSlide(2)"></span>
+          <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+      </td>
+    </tr>
+  </table>
+</section>
+
+<!-- Blog Section with Animation -->
+<section id="our-blogs">
+  <h2>✨ Our Latest Blogs ✨</h2>
+  <p class="blog-subtitle">Discover insights, stories, and innovations from our team</p>
+  
+  <div class="blogs-grid">
+    <div class="blog-card" style="--card-index: 0;">
+      <h3>Web Design Trends 2025</h3>
+      <p>Explore the cutting-edge design patterns that are shaping the future of web experiences.</p>
+      <a href="#" target="_blank">Read More →</a>
+    </div>
+
+    <div class="blog-card" style="--card-index: 1;">
+      <h3>Building Scalable Apps</h3>
+      <p>Learn best practices for creating applications that grow with your business needs.</p>
+      <a href="#" target="_blank">Read More →</a>
+    </div>
+
+    <div class="blog-card" style="--card-index: 2;">
+      <h3>UI/UX Best Practices</h3>
+      <p>Master the art of creating intuitive and engaging user interfaces that delight users.</p>
+      <a href="#" target="_blank">Read More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram-style Project Carousel -->
+<section class="projects-section">
+  <div class="section-header">
+    <h2>🎨 Our Project Gallery 🎨</h2>
+    <p>Browse through our amazing portfolio of creative work</p>
+  </div>
+
+  <div class="carousel-wrapper">
+    <button class="scroll-btn left" onclick="scrollProjects(-1)">‹</button>
+    <button class="scroll-btn right" onclick="scrollProjects(1)">›</button>
+    
+    <div class="carousel-row1" id="projectsRow">
+      <!-- Carousel 1 -->
+      <div class="carousel-container1" style="--carousel-index: 0;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u1/35" alt="user">
+              <div class="username">radha.venkatesan</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1015/300/200" alt="project">
+            <div class="post1-caption">Mountain landscape photography project with stunning views.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u1b/35" alt="user">
+              <div class="username">radha.venkatesan</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1016/300/200" alt="project">
+            <div class="post1-caption">Nature photography collection featuring autumn colors.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 2 -->
+      <div class="carousel-container1" style="--carousel-index: 1;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u3/35" alt="user">
+              <div class="username">creative.tech</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1035/300/200" alt="project">
+            <div class="post1-caption">Waterfall exploration adventure capturing natural beauty.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u3b/35" alt="user">
+              <div class="username">creative.tech</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1036/300/200" alt="project">
+            <div class="post1-caption">Urban architecture and design photography series.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 3 -->
+      <div class="carousel-container1" style="--carousel-index: 2;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u5/35" alt="user">
+              <div class="username">user5.portfolio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1055/300/200" alt="project">
+            <div class="post1-caption">Desert landscape project showcasing golden hour magic.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u5b/35" alt="user">
+              <div class="username">user5.portfolio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1056/300/200" alt="project">
+            <div class="post1-caption">Coastal photography series with dramatic waves.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 4 -->
+      <div class="carousel-container1" style="--carousel-index: 3;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u7/35" alt="user">
+              <div class="username">user7.portfolio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1075/300/200" alt="project">
+            <div class="post1-caption">City skyline at night with vibrant light trails.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u7b/35" alt="user">
+              <div class="username">user7.portfolio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1076/300/200" alt="project">
+            <div class="post1-caption">Modern architecture photography with geometric patterns.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 5 -->
+      <div class="carousel-container1" style="--carousel-index: 4;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u9/35" alt="user">
+              <div class="username">design.studio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1018/300/200" alt="project">
+            <div class="post1-caption">Forest trail photography capturing serene moments.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u9b/35" alt="user">
+              <div class="username">design.studio</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1019/300/200" alt="project">
+            <div class="post1-caption">Wildlife photography series with rare bird species.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+
+      <!-- Carousel 6 -->
+      <div class="carousel-container1" style="--carousel-index: 5;">
+        <div class="carousel-slide1">
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u10/35" alt="user">
+              <div class="username">photo.artist</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1020/300/200" alt="project">
+            <div class="post1-caption">Sunset beach photography with reflections.</div>
+          </div>
+          <div class="post1">
+            <div class="post-header1">
+              <img src="https://picsum.photos/seed/u10b/35" alt="user">
+              <div class="username">photo.artist</div>
+            </div>
+            <img class="post1-image1" src="https://picsum.photos/id/1021/300/200" alt="project">
+            <div class="post1-caption">Vintage street photography in black and white.</div>
+          </div>
+        </div>
+        <button class="prev1">&#10094;</button>
+        <button class="next1">&#10095;</button>
+        <div class="dots1">
+          <span class="dot1 active-dot1"></span>
+          <span class="dot1"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Main Hero Carousel
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-slide img");
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+  if (index >= slides.length) slideIndex = 0;
+  if (index < 0) slideIndex = slides.length - 1;
+  document.getElementById("carouselSlide").style.transform =
+    `translateX(${-slideIndex * 100}%)`;
+  
+  dots.forEach(dot => dot.classList.remove("active-dot"));
+  dots[slideIndex].classList.add("active-dot");
+}
+
+function moveSlide(step) {
+  slideIndex += step;
+  showSlide(slideIndex);
+}
+
+function currentSlide(index) {
+  slideIndex = index;
+  showSlide(slideIndex);
+}
+
+setInterval(() => {
+  moveSlide(1);
+}, 5000);
+
+// Instagram-style Individual Carousels
+document.querySelectorAll('.carousel-container1').forEach((carousel) => {
+  let slideIdx = 0;
+  const postSlides = carousel.querySelectorAll('.post1');
+  const dotElements = carousel.querySelectorAll('.dot1');
+  const slideWrapper = carousel.querySelector('.carousel-slide1');
+
+  const showPostSlide = (index) => {
+    if(index >= postSlides.length) slideIdx = 0;
+    if(index < 0) slideIdx = postSlides.length - 1;
+    slideWrapper.style.transform = `translateX(${-slideIdx * 100}%)`;
+    dotElements.forEach(d => d.classList.remove('active-dot1'));
+    dotElements[slideIdx].classList.add('active-dot1');
+  }
+
+  carousel.querySelector('.prev1').addEventListener('click', () => {
+    slideIdx--;
+    showPostSlide(slideIdx);
+  });
+
+  carousel.querySelector('.next1').addEventListener('click', () => {
+    slideIdx++;
+    showPostSlide(slideIdx);
+  });
+
+  dotElements.forEach((d, i) => {
+    d.addEventListener('click', () => {
+      slideIdx = i;
+      showPostSlide(slideIdx);
+    });
+  });
+
+  setInterval(() => {
+    slideIdx++;
+    showPostSlide(slideIdx);
+  }, 7000);
+});
+
+// Horizontal Scroll for Projects
+let scrollPosition = 0;
+const projectsRow = document.getElementById('projectsRow');
+const scrollAmount = 310;
+
+function scrollProjects(direction) {
+  const maxScroll = projectsRow.scrollWidth - projectsRow.parentElement.offsetWidth;
+  scrollPosition += direction * scrollAmount;
+  
+  if (scrollPosition < 0) scrollPosition = 0;
+  if (scrollPosition > maxScroll) scrollPosition = maxScroll;
+  
+  projectsRow.style.transform = `translateX(-${scrollPosition}px)`;
+}
+
+// Auto scroll projects
+setInterval(() => {
+  const maxScroll = projectsRow.scrollWidth - projectsRow.parentElement.offsetWidth;
+  scrollPosition += scrollAmount;
+  
+  if (scrollPosition >= maxScroll) {
+    scrollPosition = 0;
+  }
+  
+  projectsRow.style.transform = `translateX(-${scrollPosition}px)`;
+}, 8000);
+</script>
+
+
+
+
+
+</body>
+</html>

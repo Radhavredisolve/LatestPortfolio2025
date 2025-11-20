@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interior Design</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo"></div>
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#feedbacks">Feedbacks</a>
+    </nav>
+    <a href="#contact" class="btn">Contact Us</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Modern Interior<br>Design Service</h1>
+      <p>
+        Interiorfirm is an acclaimed multidisciplinary studio specializing in 
+        interior architecture, interior design and décor that redefines laid-back luxury.
+      </p>
+      <button class="btn">Explore Now</button>
+    </div>
+    <div class="hero-image">
+      <img src="https://placehold.co/400x600" alt="Interior Design">
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat">
+      <h2>24</h2>
+      <p>Years of experience</p>
+    </div>
+    <div class="stat">
+      <h2>162</h2>
+      <p>Projects completed</p>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h2>Make your dream home.</h2>
+    <form id="newsletter-form">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit" class="btn-dark">Let’s Chat</button>
+    </form>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+  <div class="about-content">
+    <div class="about-panel"></div> <!-- rectangle background -->
+    <div class="about-text">
+      <h2>Providing Innovative Interior Design.</h2>
+      <p>
+        Since 1999, we have been providing great flooring solutions and customer service
+        for homeowners and commercial clients. Among flooring materials, none is more 
+        elegant and luxurious than natural stone.
+      </p>
+      <button class="btn">About Us</button>
+    </div>
+  </div>
+</section>
+
+ <script>
+    // Script: Fade in About section on scroll
+    document.addEventListener("DOMContentLoaded", () => {
+      const aboutSection = document.querySelector("#about");
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      observer.observe(aboutSection);
+    });
+  </script>
+
+</body>
+
+<!-- Dream Space Page -->
+  <head>
+    <title>Dream Space</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+  <section class="dream-space">
+    <!-- Title -->
+    <h1 class="section-title">Create your <br> Dream Space.</h1>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Feature Cards</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+    <!-- Grid carousel - 1 -->
+     <div class="features">
+    <div class="feature-card">
+    <div class="icon-box">
+    <div class="icon-shape"></div>
+    <div class="icon-outline"></div>
+    <div class="icon-small"></div>
+  </div>
+  <h3 class="feature-title">Smooth workflow</h3>
+  <p class="feature-desc">
+    We deliver the final work <br />
+    with great professional <br />
+    way.
+  </p>
+</div></div>
+
+<!-- Grid carousel - 2 -->
+    <div class="features">
+    <div class="feature-card">
+    <div class="icon-box">
+    <div class="icon-shape"></div>
+    <div class="icon-outline"></div>
+    <div class="icon-small"></div>
+  </div>
+  <h3 class="feature-title">Professional</h3>
+  <p class="feature-desc">
+    We deliver the final work <br />
+    with great professional <br />
+    way.
+  </p>
+</div></div>
+
+<!-- Grid carousel - 3 -->
+  <div class="features">
+    <div class="feature-card">
+    <div class="icon-box">
+    <div class="icon-shape"></div>
+    <div class="icon-outline"></div>
+    <div class="icon-small"></div>
+  </div>
+  <h3 class="feature-title">Professional</h3>
+  <p class="feature-desc">
+    We deliver the final work <br />
+    with great professional <br />
+    way.
+  </p>
+</div></div>
+
+<!-- Grid carousel - 4 -->
+    <div class="features">
+    <div class="feature-card">
+    <div class="icon-box">
+    <div class="icon-shape"></div>
+    <div class="icon-outline"></div>
+    <div class="icon-small"></div>
+  </div>
+  <h3 class="feature-title">Professional</h3>
+  <p class="feature-desc">
+    We deliver the final work <br />
+    with great professional <br />
+    way.
+  </p>
+  </div></div>
+
+  <!-- Grid carousel - 5 -->
+    <div class="features">
+    <div class="feature-card">
+    <div class="icon-box">
+    <div class="icon-shape"></div>
+    <div class="icon-outline"></div>
+    <div class="icon-small"></div>
+  </div>
+  <h3 class="feature-title">Professional</h3>
+  <p class="feature-desc">
+    We deliver the final work <br />
+    with great professional <br />
+    way.
+  </p>
+  </div></div>
+
+  <!-- Grid carousel - 6 -->
+    <div class="features">
+    <div class="feature-card">
+    <div class="icon-box">
+    <div class="icon-shape"></div>
+    <div class="icon-outline"></div>
+    <div class="icon-small"></div>
+  </div>
+  <h3 class="feature-title">Professional</h3>
+  <p class="feature-desc">
+    We deliver the final work <br />
+    with great professional <br />
+    way.
+  </p>
+  </div></div>
+
+
+  <!-- Decorative Shape -->
+  <div class="bg-circle"></div>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".feature-card");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("fade-in");
+        observer.unobserve(entry.target);
+      }
+    });
+   }, { threshold: 0.2 });
+
+   cards.forEach(card => observer.observe(card));
+   });
+   </script>
+</body>
+
+
+
+</html>
